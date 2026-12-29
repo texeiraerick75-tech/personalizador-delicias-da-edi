@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalize seu bolo | Delícias da Edi</title>
+<style>
+:root{--pink:#b85f82;--ink:#34262c;--muted:#756970;--line:#eadde3;--bg:#fff9fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+main{max-width:650px;margin:28px auto;padding:0 16px 36px}
+header{text-align:center;margin-bottom:22px}header h1{font-family:Georgia,serif;font-size:30px;margin:8px 0;color:#8e4563}
+header p{margin:0;color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 18px #5b34400a}
+h2{font-size:17px;margin:0 0 12px}.required{color:var(--pink);font-size:12px;font-weight:bold;margin-left:6px}
+label.option{display:flex;align-items:center;gap:10px;padding:10px 8px;border-bottom:1px solid #f3edf0;cursor:pointer}
+label.option:last-child{border:0}input{accent-color:var(--pink)}
+small,.muted{color:var(--muted)}.price{margin-left:auto;font-weight:bold;white-space:nowrap}
+select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:white;font-size:16px;color:var(--ink)}
+.total{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:18px}
+.total strong{font-size:27px;color:#8e4563}
+button{width:100%;border:0;border-radius:12px;background:#258b57;color:white;padding:16px;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.note{font-size:13px;color:var(--muted);margin-top:12px}
+.error{color:#b42318;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Delícias da Edi</h1>
+  <p>Personalize seu bolo do seu jeito ♡</p>
+</header>
+<section class="card">
+  <h2>Bolo Aro 18 cm</h2>
+  <div class="total"><span>Preço-base</span><strong>R$ 170,00</strong></div>
+  <p class="note">Serve aproximadamente 15 fatias. Decoração simples conforme as condições do produto.</p>
+</section>
+<section class="card">
+  <h2>1. Escolha a massa <span class="required">OBRIGATÓRIO</span></h2>
+  <label class="option"><input type="radio" name="massa" value="Massa branca"> Massa branca</label>
+  <label class="option"><input type="radio" name="massa" value="Red Velvet"> Red Velvet</label>
+  <label class="option"><input type="radio" name="massa" value="Massa de chocolate"> Massa de chocolate</label>
+</section>
+<section class="card">
+  <h2>2. Escolha o primeiro recheio <span class="required">OBRIGATÓRIO</span></h2>
+  <select id="recheio1">
+    <option value="">Selecione o primeiro recheio</option>
+  </select>
+</section>
+<section class="card">
+  <h2>3. Escolha o segundo recheio <small>(opcional)</small></h2>
+  <select id="recheio2">
+    <option value="">Não quero segundo recheio</option>
+  </select>
+  <p class="note">O adicional de cada recheio especial escolhido será somado ao preço do bolo.</p>
+</section>
+<section class="card">
+  <h2>4. Quantidade</h2>
+  <select id="quantidade">
+    <option value="1">1 bolo</option><option value="2">2 bolos</option><option value="3">3 bolos</option>
+    <option value="4">4 bolos</option><option value="5">5 bolos</option>
+  </select>
+</section>
+<section class="card">
+  <div class="total"><span>Valor unitário</span><strong id="unitario">R$ 170,00</strong></div>
+  <div class="total" style="margin-top:8px"><span>Total do pedido</span><strong id="total">R$ 170,00</strong></div>
+  <p class="note">A taxa de entrega e a confirmação de disponibilidade serão informadas pela equipe no WhatsApp.</p>
+  <p id="erro" class="error" aria-live="polite"></p>
+  <button id="enviar" disabled>Enviar personalização pelo WhatsApp</button>
+</section>
+<p class="note" style="text-align:center">Seu pedido será enviado para confirmação. A produção só será confirmada após o atendimento da Delícias da Edi.</p>
+</main>
+<script>
+const WHATSAPP = "5571981942880";
+const PRECO_BASE = 170;
+const recheios = [
+ ["Brigadeiro",0],["Prestígio",0],["Mousse de Maracujá",0],["Mousse de Morango",0],
+ ["Café",0],["Amendoim",0],["Flocos",0],["Sensação",0],["Oreo",0],
+ ["Ninho",20],["Doce de leite",20],["Ferrero Rocher",20],["Ameixa",25],
+ ["Ganache",25],["4 Leites",25],["Mousse de Chocolate",25],
+ ["Abacaxi com Coco",20],["Frutas",20],["Pedaços de Chocolate",20]
+];
+const r1=document.getElementById("recheio1"), r2=document.getElementById("recheio2");
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function preencher(select, optional){
+  recheios.forEach(([nome,valor])=>{
+    const op=document.createElement("option");op.value=nome;op.textContent=valor?`${nome} (+ ${brl(valor)})`:`${nome} (sem acréscimo)`;select.appendChild(op);
+  });
+}
+preencher(r1,false);preencher(r2,true);
+const massaInputs=[...document.querySelectorAll('input[name="massa"]')];
+const qty=document.getElementById("quantidade"), unit=document.getElementById("unitario"), total=document.getElementById("total"), btn=document.getElementById("enviar"), erro=document.getElementById("erro");
+function adicional(nome){return (recheios.find(x=>x[0]===nome)||["",0])[1]}
+function atualizar(){
+ const massa=massaInputs.find(x=>x.checked)?.value||"";
+ const a=r1.value?adicional(r1.value):0, b=r2.value?adicional(r2.value):0;
+ const valor=PRECO_BASE+a+b, qtd=Number(qty.value);
+ unit.textContent=brl(valor);total.textContent=brl(valor*qtd);
+ btn.disabled=!(massa&&r1.value);
+}
+[massaInputs[0],massaInputs[1],massaInputs[2],r1,r2,qty].forEach(el=>el.addEventListener("change",atualizar));
+btn.addEventListener("click",()=>{
+ const massa=massaInputs.find(x=>x.checked)?.value;
+ if(!massa||!r1.value){erro.textContent="Selecione a massa e o primeiro recheio.";return}
+ const qtd=Number(qty.value), valor=PRECO_BASE+adicional(r1.value)+adicional(r2.value);
+ const msg=[
+ "Olá! Quero solicitar um bolo personalizado da Delícias da Edi.",
+ "Produto: Bolo Aro 18 cm",
+ "Preço-base: "+brl(PRECO_BASE),
+ "Massa: "+massa,
+ "Primeiro recheio: "+r1.value+(adicional(r1.value)?" (+"+brl(adicional(r1.value))+")":" (sem acréscimo)"),
+ "Segundo recheio: "+(r2.value?r2.value+(adicional(r2.value)?" (+"+brl(adicional(r2.value))+")":" (sem acréscimo)"):"Não escolhido"),
+ "Quantidade: "+qtd,
+ "Valor unitário calculado: "+brl(valor),
+ "Total calculado: "+brl(valor*qtd),
+ "Por favor, confirme disponibilidade, prazo e taxa de entrega."
+ ].join("\n");
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
+});
+atualizar();
+</script>
+</body>
+</html>
