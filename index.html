@@ -3,120 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff9fb">
 <title>Personalize seu bolo | Delícias da Edi</title>
 <style>
-:root{--pink:#b85f82;--ink:#34262c;--muted:#756970;--line:#eadde3;--bg:#fff9fb}
+:root{--pink:#b85f82;--pink-dark:#8e4563;--ink:#34262c;--muted:#756970;--line:#eadde3;--bg:#fff9fb;--soft:#fff1f5;--green:#258b57}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,sans-serif}
-main{max-width:650px;margin:28px auto;padding:0 16px 36px}
-header{text-align:center;margin-bottom:22px}header h1{font-family:Georgia,serif;font-size:30px;margin:8px 0;color:#8e4563}
-header p{margin:0;color:var(--muted)}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 18px #5b34400a}
-h2{font-size:17px;margin:0 0 12px}.required{color:var(--pink);font-size:12px;font-weight:bold;margin-left:6px}
+main{max-width:760px;margin:28px auto;padding:0 16px 42px}
+header{text-align:center;margin-bottom:22px}header h1{font-family:Georgia,serif;font-size:clamp(27px,5vw,34px);margin:8px 0;color:var(--pink-dark)}header p{margin:0;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 18px #5b34400a}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:16px 0 8px}.required{color:var(--pink);font-size:11px;font-weight:bold;margin-left:6px}
 label.option{display:flex;align-items:center;gap:10px;padding:10px 8px;border-bottom:1px solid #f3edf0;cursor:pointer}
-label.option:last-child{border:0}input{accent-color:var(--pink)}
-small,.muted{color:var(--muted)}.price{margin-left:auto;font-weight:bold;white-space:nowrap}
-select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:white;font-size:16px;color:var(--ink)}
-.total{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:18px}
-.total strong{font-size:27px;color:#8e4563}
-button{width:100%;border:0;border-radius:12px;background:#258b57;color:white;padding:16px;font-size:16px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}.note{font-size:13px;color:var(--muted);margin-top:12px}
-.error{color:#b42318;font-size:14px;min-height:20px}
+label.option:last-child{border:0}input[type=radio],input[type=checkbox]{accent-color:var(--pink)}
+small,.muted,.note{color:var(--muted)}.price{margin-left:auto;font-weight:bold;white-space:nowrap}
+select,input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;color:var(--ink)}
+input[type=radio],input[type=checkbox]{width:auto;padding:0}
+textarea{min-height:78px;resize:vertical}
+.field{margin:12px 0}.field label{display:block;font-size:14px;font-weight:bold;margin-bottom:6px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:bold;font-size:17px;margin:8px 0}.total strong{font-size:25px;color:var(--pink-dark);white-space:nowrap}
+button{width:100%;border:0;border-radius:12px;background:var(--green);color:white;padding:16px;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.note{font-size:13px;margin-top:10px}.error{color:#b42318;font-size:14px;min-height:20px}
+.hidden{display:none!important}.summary{background:var(--soft);border-radius:12px;padding:14px;margin:12px 0}.summary p{margin:5px 0}.pill{display:inline-block;background:var(--soft);color:var(--pink-dark);padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+@media(max-width:560px){main{margin:16px auto}.card{padding:16px}.grid{grid-template-columns:1fr}.total strong{font-size:22px}}
 </style>
 </head>
 <body>
 <main>
-<header>
-  <h1>Delícias da Edi</h1>
-  <p>Personalize seu bolo do seu jeito ♡</p>
-</header>
+<header><h1>Delícias da Edi</h1><p>Personalize seu bolo do seu jeito ♡</p></header>
+
 <section class="card">
-  <h2>Bolo Aro 18 cm</h2>
-  <div class="total"><span>Preço-base</span><strong>R$ 170,00</strong></div>
-  <p class="note">Serve aproximadamente 15 fatias. Decoração simples conforme as condições do produto.</p>
+<h2>1. Escolha o tipo de bolo <span class="required">OBRIGATÓRIO</span></h2>
+<label class="option"><input type="radio" name="categoria" value="individual"> Bolo individual</label>
+<label class="option"><input type="radio" name="categoria" value="andar"> Bolo de andar</label>
+<div class="field"><label for="tamanho">Tamanho / combinação</label><select id="tamanho" disabled><option value="">Selecione primeiro o tipo de bolo</option></select></div>
+<p class="note" id="infoTamanho">Os tamanhos e valores serão exibidos após escolher o tipo de bolo.</p>
 </section>
+
 <section class="card">
-  <h2>1. Escolha a massa <span class="required">OBRIGATÓRIO</span></h2>
-  <label class="option"><input type="radio" name="massa" value="Massa branca"> Massa branca</label>
-  <label class="option"><input type="radio" name="massa" value="Red Velvet"> Red Velvet</label>
-  <label class="option"><input type="radio" name="massa" value="Massa de chocolate"> Massa de chocolate</label>
+<h2>2. Escolha as massas <span class="required">PRIMEIRA OBRIGATÓRIA</span></h2>
+<p class="note" id="massasInfo">Selecione o tipo e o tamanho do bolo para liberar as massas.</p>
+<div id="massasCampos"></div>
 </section>
+
 <section class="card">
-  <h2>2. Escolha o primeiro recheio <span class="required">OBRIGATÓRIO</span></h2>
-  <select id="recheio1">
-    <option value="">Selecione o primeiro recheio</option>
-  </select>
+<h2>3. Escolha os recheios <span class="required">PRIMEIRO OBRIGATÓRIO</span></h2>
+<div class="field"><label for="recheio1">Primeiro recheio</label><select id="recheio1" disabled><option value="">Selecione o tamanho do bolo primeiro</option></select></div>
+<div class="field"><label for="recheio2">Segundo recheio (opcional)</label><select id="recheio2" disabled><option value="">Não quero segundo recheio</option></select></div>
+<p class="note">Os adicionais dos recheios especiais são somados uma única vez ao preço unitário.</p>
 </section>
+
 <section class="card">
-  <h2>3. Escolha o segundo recheio <small>(opcional)</small></h2>
-  <select id="recheio2">
-    <option value="">Não quero segundo recheio</option>
-  </select>
-  <p class="note">O adicional de cada recheio especial escolhido será somado ao preço do bolo.</p>
+<h2>4. Quantidade</h2>
+<div class="field"><label for="quantidade">Quantidade de bolos</label><select id="quantidade"><option value="1">1 bolo</option><option value="2">2 bolos</option><option value="3">3 bolos</option><option value="4">4 bolos</option><option value="5">5 bolos</option></select></div>
+<div class="total"><span>Valor unitário</span><strong id="unitario">R$ 0,00</strong></div>
+<div class="total"><span>Total dos bolos</span><strong id="total">R$ 0,00</strong></div>
+<p class="note">A taxa de entrega será calculada e informada pela equipe no WhatsApp.</p>
 </section>
+
 <section class="card">
-  <h2>4. Quantidade</h2>
-  <select id="quantidade">
-    <option value="1">1 bolo</option><option value="2">2 bolos</option><option value="3">3 bolos</option>
-    <option value="4">4 bolos</option><option value="5">5 bolos</option>
-  </select>
+<h2>5. Seus dados <span class="required">OBRIGATÓRIO</span></h2>
+<div class="grid">
+<div class="field"><label for="nome">Nome completo</label><input id="nome" autocomplete="name" required></div>
+<div class="field"><label for="telefone">Telefone / WhatsApp</label><input id="telefone" type="tel" autocomplete="tel" placeholder="(71) 99999-9999" required></div>
+<div class="field"><label for="data">Data desejada</label><input id="data" type="date" required></div>
+<div class="field"><label for="horario">Horário desejado</label><input id="horario" type="time" required></div>
+</div>
+<h3>Como deseja receber?</h3>
+<label class="option"><input type="radio" name="modalidade" value="retirada"> Retirada</label>
+<label class="option"><input type="radio" name="modalidade" value="entrega"> Entrega</label>
+<div id="enderecoBox" class="hidden">
+<h3>Endereço de entrega</h3>
+<div class="grid">
+<div class="field"><label for="rua">Rua / Avenida</label><input id="rua" autocomplete="address-line1"></div>
+<div class="field"><label for="numero">Número</label><input id="numero"></div>
+<div class="field"><label for="bairro">Bairro</label><input id="bairro" autocomplete="address-level3"></div>
+<div class="field"><label for="complemento">Complemento (opcional)</label><input id="complemento"></div>
+<div class="field"><label for="referencia">Ponto de referência (opcional)</label><input id="referencia"></div>
+<div class="field"><label for="cep">CEP (opcional)</label><input id="cep" autocomplete="postal-code"></div>
+</div>
+</div>
+<div class="field"><label for="pagamento">Forma de pagamento</label><select id="pagamento"><option value="">Selecione</option><option value="PIX">PIX</option><option value="Dinheiro">Dinheiro</option></select></div>
+<div class="field"><label for="observacoes">Observações (opcional)</label><textarea id="observacoes" placeholder="Conte algum detalhe importante sobre seu pedido..."></textarea></div>
 </section>
+
 <section class="card">
-  <div class="total"><span>Valor unitário</span><strong id="unitario">R$ 170,00</strong></div>
-  <div class="total" style="margin-top:8px"><span>Total do pedido</span><strong id="total">R$ 170,00</strong></div>
-  <p class="note">A taxa de entrega e a confirmação de disponibilidade serão informadas pela equipe no WhatsApp.</p>
-  <p id="erro" class="error" aria-live="polite"></p>
-  <button id="enviar" disabled>Enviar personalização pelo WhatsApp</button>
+<h2>Resumo do pedido</h2>
+<div class="summary" id="resumo" aria-live="polite">Selecione o tipo e o tamanho do bolo para visualizar seu pedido.</div>
+<p id="erro" class="error" aria-live="polite"></p>
+<button id="enviar" disabled>Enviar pedido pelo WhatsApp</button>
+<p class="note">O envio desta solicitação não confirma automaticamente o pedido. A equipe da Delícias da Edi verificará a disponibilidade, calculará a taxa de entrega quando aplicável e confirmará o valor final. Se escolher PIX, a chave será enviada no atendimento.</p>
 </section>
-<p class="note" style="text-align:center">Seu pedido será enviado para confirmação. A produção só será confirmada após o atendimento da Delícias da Edi.</p>
 </main>
 <script>
+"use strict";
 const WHATSAPP = "5571981942880";
-const PRECO_BASE = 170;
-const recheios = [
- ["Brigadeiro",0],["Prestígio",0],["Mousse de Maracujá",0],["Mousse de Morango",0],
- ["Café",0],["Amendoim",0],["Flocos",0],["Sensação",0],["Oreo",0],
- ["Ninho",20],["Doce de leite",20],["Ferrero Rocher",20],["Ameixa",25],
- ["Ganache",25],["4 Leites",25],["Mousse de Chocolate",25],
- ["Abacaxi com Coco",20],["Frutas",20],["Pedaços de Chocolate",20]
+const individuais = [
+ {id:"18",label:"Aro 18 cm — aproximadamente 15 fatias",price:170},
+ {id:"20",label:"Aro 20 cm — aproximadamente 20 fatias",price:200},
+ {id:"30",label:"Aro 30 cm — aproximadamente 30 fatias",price:240},
+ {id:"35",label:"Aro 35 cm — aproximadamente 45 fatias",price:310}
 ];
-const r1=document.getElementById("recheio1"), r2=document.getElementById("recheio2");
-const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-function preencher(select, optional){
-  recheios.forEach(([nome,valor])=>{
-    const op=document.createElement("option");op.value=nome;op.textContent=valor?`${nome} (+ ${brl(valor)})`:`${nome} (sem acréscimo)`;select.appendChild(op);
+const andares = [
+ {id:"20+15",label:"20 + 15 cm",price:350},{id:"30+18",label:"30 + 18 cm",price:420},
+ {id:"30+20",label:"30 + 20 cm",price:460},{id:"35+20",label:"35 + 20 cm",price:550},
+ {id:"35+30",label:"35 + 30 cm",price:590},{id:"35+20+15",label:"35 + 20 + 15 cm",price:650},
+ {id:"35+30+20",label:"35 + 30 + 20 cm",price:800}
+];
+const recheios = [
+ ["Brigadeiro",0],["Prestígio",0],["Mousse de Maracujá",0],["Mousse de Morango",0],["Café",0],["Amendoim",0],["Flocos",0],["Sensação",0],["Oreo",0],
+ ["Ninho",20],["Doce de Leite",20],["Ferrero Rocher",20],["Abacaxi com Coco",20],["Frutas",20],["Pedaços de Chocolate",20],
+ ["Ameixa",25],["Ganache",25],["4 Leites",25],["Mousse de Chocolate",25]
+];
+const $=id=>document.getElementById(id);
+const brl=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const categoryInputs=[...document.querySelectorAll('input[name="categoria"]')];
+const modalityInputs=[...document.querySelectorAll('input[name="modalidade"]')];
+const size=$("tamanho"), massaBox=$("massasCampos"), r1=$("recheio1"), r2=$("recheio2"), qty=$("quantidade");
+let selectedProduct=null, maxMassas=0, sending=false;
+function selected(name){return document.querySelector(`input[name="${name}"]:checked`)?.value||""}
+function fillRecheios(){
+ [r1,r2].forEach((s,i)=>{s.replaceChildren();const first=document.createElement("option");first.value="";first.textContent=i===0?"Selecione o primeiro recheio":"Não quero segundo recheio";s.append(first);
+  recheios.forEach(([n,v])=>{const o=document.createElement("option");o.value=n;o.textContent=v?`${n} (+ ${brl(v)})`:`${n} (sem acréscimo)`;s.append(o)});
+ });
+}
+function extra(n){return recheios.find(x=>x[0]===n)?.[1]||0}
+function getMassCount(){if(!selectedProduct)return 0;if(selected("categoria")==="individual")return 2;return selectedProduct.id==="20+15"?2:3}
+function resetDependent(){
+ massaBox.replaceChildren();const p=document.createElement("p");p.className="note";p.textContent="Selecione o tamanho para liberar as opções de massa.";massaBox.append(p);
+ $("massasInfo").textContent="A primeira massa é obrigatória. As demais são opcionais.";
+ r1.disabled=true;r2.disabled=true;r1.replaceChildren(new Option("Selecione o tamanho do bolo primeiro",""));r2.replaceChildren(new Option("Não quero segundo recheio",""));
+}
+function rebuildSizes(){
+ const cat=selected("categoria");selectedProduct=null;size.disabled=!cat;size.replaceChildren(new Option("Selecione o tamanho",""));
+ (cat==="individual"?individuais:cat==="andar"?andares:[]).forEach(p=>size.add(new Option(`${p.label} — ${brl(p.price)}`,p.id)));
+ resetDependent();update();
+}
+function buildMassas(){
+ const previous=[...massaBox.querySelectorAll("select")].map(s=>s.value);
+ maxMassas=getMassCount();massaBox.replaceChildren();
+ const labels=["Massa da primeira camada","Massa da segunda camada","Massa da terceira camada"];
+ for(let i=0;i<maxMassas;i++){
+  const wrap=document.createElement("div");wrap.className="field";
+  const lab=document.createElement("label");lab.htmlFor=`massa${i+1}`;lab.textContent=labels[i]+(i===0?" (obrigatória)":" (opcional)");
+  const sel=document.createElement("select");sel.id=`massa${i+1}`;sel.dataset.massIndex=String(i);
+  sel.add(new Option(i===0?"Selecione a primeira massa":"Não selecionar",""));
+  ["Branca","Red Velvet","Chocolate"].forEach(n=>sel.add(new Option(n,n)));
+  if(previous[i]&&["Branca","Red Velvet","Chocolate"].includes(previous[i])&&!previous.slice(0,i).includes(previous[i]))sel.value=previous[i];
+  sel.addEventListener("change",()=>{
+   const vals=[...massaBox.querySelectorAll("select")].map(x=>x.value);
+   if(sel.value&&vals.filter(x=>x===sel.value).length>1){sel.value="";$("erro").textContent="Escolha massas diferentes.";}
+   update();
   });
+  wrap.append(lab,sel);massaBox.append(wrap);
+ }
+ r1.disabled=false;r2.disabled=false;fillRecheios();
 }
-preencher(r1,false);preencher(r2,true);
-const massaInputs=[...document.querySelectorAll('input[name="massa"]')];
-const qty=document.getElementById("quantidade"), unit=document.getElementById("unitario"), total=document.getElementById("total"), btn=document.getElementById("enviar"), erro=document.getElementById("erro");
-function adicional(nome){return (recheios.find(x=>x[0]===nome)||["",0])[1]}
-function atualizar(){
- const massa=massaInputs.find(x=>x.checked)?.value||"";
- const a=r1.value?adicional(r1.value):0, b=r2.value?adicional(r2.value):0;
- const valor=PRECO_BASE+a+b, qtd=Number(qty.value);
- unit.textContent=brl(valor);total.textContent=brl(valor*qtd);
- btn.disabled=!(massa&&r1.value);
+function massValues(){return [...massaBox.querySelectorAll("select")].map(s=>s.value)}
+function masses(){return massValues().filter(Boolean)}
+function price(){return selectedProduct?selectedProduct.price+extra(r1.value)+extra(r2.value):0}
+function moneyDate(d){if(!d)return "";const [y,m,day]=d.split("-");return `${day}/${m}/${y}`}
+function addSummaryLine(container,label,value){const p=document.createElement("p"),b=document.createElement("strong");b.textContent=label+": ";p.append(b,document.createTextNode(value||"—"));container.append(p)}
+function renderSummary(){
+ const box=$("resumo");box.replaceChildren();
+ if(!selectedProduct){box.textContent="Selecione o tipo e o tamanho do bolo para visualizar seu pedido.";return;}
+ const ms=massValues(),mod=selected("modalidade"),cat=selected("categoria")==="individual"?"Bolo individual":"Bolo de andar";
+ addSummaryLine(box,"Cliente",$("nome").value.trim());addSummaryLine(box,"Telefone",$("telefone").value.trim());
+ addSummaryLine(box,"Produto",`${cat} — ${selectedProduct.label}`);addSummaryLine(box,"Massas",ms.map((v,i)=>v?`${i+1}ª: ${v}`:"").filter(Boolean).join("; "));
+ addSummaryLine(box,"Recheios",[r1.value,r2.value].filter(Boolean).join(" + "));
+ addSummaryLine(box,"Quantidade",qty.value);addSummaryLine(box,"Data desejada",moneyDate($("data").value));addSummaryLine(box,"Horário desejado",$("horario").value);
+ addSummaryLine(box,"Recebimento",mod==="retirada"?"Retirada":mod==="entrega"?"Entrega":"Não selecionado");
+ if(mod==="entrega")addSummaryLine(box,"Endereço",[$("rua").value,$("numero").value,$("bairro").value,$("complemento").value,$("referencia").value,$("cep").value].filter(Boolean).join(", "));
+ addSummaryLine(box,"Pagamento",$("pagamento").value);addSummaryLine(box,"Observações",$("observacoes").value.trim());
+ addSummaryLine(box,"Valor unitário",brl(price()));addSummaryLine(box,"Total dos bolos",brl(price()*Number(qty.value)));
 }
-[massaInputs[0],massaInputs[1],massaInputs[2],r1,r2,qty].forEach(el=>el.addEventListener("change",atualizar));
-btn.addEventListener("click",()=>{
- const massa=massaInputs.find(x=>x.checked)?.value;
- if(!massa||!r1.value){erro.textContent="Selecione a massa e o primeiro recheio.";return}
- const qtd=Number(qty.value), valor=PRECO_BASE+adicional(r1.value)+adicional(r2.value);
- const msg=[
- "Olá! Quero solicitar um bolo personalizado da Delícias da Edi.",
- "Produto: Bolo Aro 18 cm",
- "Preço-base: "+brl(PRECO_BASE),
- "Massa: "+massa,
- "Primeiro recheio: "+r1.value+(adicional(r1.value)?" (+"+brl(adicional(r1.value))+")":" (sem acréscimo)"),
- "Segundo recheio: "+(r2.value?r2.value+(adicional(r2.value)?" (+"+brl(adicional(r2.value))+")":" (sem acréscimo)"):"Não escolhido"),
- "Quantidade: "+qtd,
- "Valor unitário calculado: "+brl(valor),
- "Total calculado: "+brl(valor*qtd),
- "Por favor, confirme disponibilidade, prazo e taxa de entrega."
- ].join("\n");
- window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
+function validate(){
+ const cat=selected("categoria"),vals=massValues(),mod=selected("modalidade"),phone=$("telefone").value.replace(/\D/g,"");
+ if(!cat||!selectedProduct)return "Selecione o tipo e o tamanho do bolo.";
+ if(!vals.length||!vals[0])return "Selecione a primeira massa antes das demais.";
+ if(vals.some((v,i)=>v&&vals.slice(0,i).includes(v)))return "Não é permitido repetir massas.";
+ if(!r1.value)return "Selecione o primeiro recheio.";
+ if(r2.value&&r2.value===r1.value)return "Escolha recheios diferentes.";
+ for(const id of ["nome","telefone","data","horario"])if(!$(id).value.trim())return "Preencha nome, telefone, data e horário desejados.";
+ if(phone.length<10||phone.length>13)return "Informe um telefone válido com DDD.";
+ const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+ if($("data").value<today)return "A data desejada não pode ser anterior a hoje.";
+ if(!mod)return "Selecione retirada ou entrega.";
+ if(mod==="entrega"&&(!$("rua").value.trim()||!$("numero").value.trim()||!$("bairro").value.trim()))return "Para entrega, preencha rua, número e bairro.";
+ if(!$("pagamento").value)return "Selecione a forma de pagamento.";
+ return "";
+}
+function update(){
+ const unit=price();$("unitario").textContent=brl(unit);$("total").textContent=brl(unit*Number(qty.value));
+ const err=validate();$("enviar").disabled=!!err||sending;$("erro").textContent=err;renderSummary();
+}
+categoryInputs.forEach(x=>x.addEventListener("change",rebuildSizes));
+size.addEventListener("change",()=>{const cat=selected("categoria"),items=cat==="individual"?individuais:andares;selectedProduct=items.find(p=>p.id===size.value)||null;if(selectedProduct)buildMassas();else resetDependent();update();});
+[r1,r2,qty,...modalityInputs].forEach(x=>x.addEventListener("change",()=>{if(x===r1&&r1.value===r2.value)r2.value="";if(x===r2&&r2.value===r1.value)r2.value="";update();}));
+["nome","telefone","data","horario","rua","numero","bairro","complemento","referencia","cep","pagamento","observacoes"].forEach(id=>$(id).addEventListener("input",update));
+modalityInputs.forEach(x=>x.addEventListener("change",()=>{$("enderecoBox").classList.toggle("hidden",selected("modalidade")!=="entrega");update();}));
+$("enviar").addEventListener("click",()=>{
+ if(sending)return;const err=validate();if(err){$("erro").textContent=err;return;}
+ const mod=selected("modalidade"),cat=selected("categoria")==="individual"?"Bolo individual":"Bolo de andar";
+ const address=mod==="entrega"?[
+ `Rua: ${$("rua").value.trim()}`,`Número: ${$("numero").value.trim()}`,`Bairro: ${$("bairro").value.trim()}`,
+ $("complemento").value.trim()?`Complemento: ${$("complemento").value.trim()}`:"",
+ $("referencia").value.trim()?`Referência: ${$("referencia").value.trim()}`:"",
+ $("cep").value.trim()?`CEP: ${$("cep").value.trim()}`:""
+ ].filter(Boolean).join("\n"):"Não se aplica — retirada";
+ const vals=massValues();
+ const msg=["SOLICITAÇÃO DE PEDIDO — DELÍCIAS DA EDI",`Cliente: ${$("nome").value.trim()}`,`Telefone: ${$("telefone").value.trim()}`,
+ `Data desejada: ${moneyDate($("data").value)}`,`Horário desejado: ${$("horario").value}`,"",`Produto: ${cat} — ${selectedProduct.label}`,
+ `Preço-base: ${brl(selectedProduct.price)}`,`Massas: ${vals.map((v,i)=>v?`${i+1}ª: ${v}`:"").filter(Boolean).join(", ")}`,
+ `Primeiro recheio: ${r1.value} (${extra(r1.value)?"+ "+brl(extra(r1.value)):"sem acréscimo"})`,
+ `Segundo recheio: ${r2.value?(r2.value+(extra(r2.value)?" (+ "+brl(extra(r2.value))+")":" (sem acréscimo)")):"Não escolhido"}`,
+ `Quantidade: ${qty.value}`,`Valor unitário: ${brl(price())}`,`Total dos bolos: ${brl(price()*Number(qty.value))}`,
+ `Modalidade: ${mod==="retirada"?"Retirada":"Entrega"}`,`Endereço: ${address}`,`Pagamento: ${$("pagamento").value}`,
+ `Observações: ${$("observacoes").value.trim()||"Nenhuma"}`,"","Esta é uma solicitação de pedido, ainda sujeita à confirmação de disponibilidade e prazo pela equipe. A taxa de entrega será informada à parte. Se escolher PIX, a chave será enviada no atendimento."] .join("\n");
+ const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg);
+ const win=window.open(url,"_blank");
+ if(!win){$("erro").textContent="O navegador bloqueou a abertura do WhatsApp. Permita pop-ups e tente novamente.";return;}
+ try{win.opener=null;}catch(_){}
+ sending=true;$("enviar").disabled=true;$("erro").textContent="Solicitação preparada para envio no WhatsApp.";
 });
-atualizar();
+const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$("data").min=today;
+resetDependent();update();
 </script>
 </body>
 </html>
